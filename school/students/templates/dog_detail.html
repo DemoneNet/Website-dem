@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ dog.name }} - Profile{% endblock %}
+
+{% block content %}
+    <a href="{% url 'dog_list' %}" class="back-link" style="margin-bottom:20px;">← Back to Adoption Gallery</a>
+    <div class="section" style="display:flex; flex-direction:column; gap:20px; align-items:center;">
+        <img src="{{ dog.photo_url }}" alt="{{ dog.name }}" style="max-width:400px; width:100%; border-radius: 18px; border:3px solid #ffb74d;" />
+        <div style="width:100%; max-width:800px;">
+            <h2>{{ dog.name }}</h2>
+            <p><strong>Breed:</strong> {{ dog.breed|default:'Unknown' }}</p>
+            <p><strong>Age:</strong> {{ dog.age }} years old</p>
+            <p><strong>Sex:</strong> {{ dog.get_sex_display }}</p>
+            <p><strong>Vaccination Status:</strong> {{ dog.get_vaccination_status_display }}</p>
+            <p><strong>Adoption Status:</strong> {{ dog.get_adoption_status_display }}</p>
+            <p><strong>Description:</strong> {{ dog.description|default:'No additional details.' }}</p>
+            {% if user.is_authenticated %}
+                <div class="action-links" style="margin-top:16px; justify-content:center;">
+                    <a href="{% url 'edit_dog' dog.id %}">Edit</a>
+                    <a href="{% url 'delete_dog' dog.id %}">Delete</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

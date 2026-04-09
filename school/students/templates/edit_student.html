@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Dog — FurEver Home{% endblock %}
+
+{% block content %}
+    <h2>Edit Dog</h2>
+
+    <div class="card">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div id="photo-preview" style="margin-top: 10px;"></div>
+            <div class="button-group">
+                <button type="submit">Update</button>
+                <a href="{% url 'admin_dog_list' %}" class="back-link">Back to Admin</a>
+            </div>
+        </form>
+    </div>
+    <script>
+        window.addEventListener('load', function() {
+            var preview = document.getElementById('photo-preview');
+            {% if dog.custom_photo %}
+            preview.innerHTML = '<img src="{{ dog.custom_photo.url }}" style="max-width: 200px; max-height: 200px; border: 2px solid #f9a825; border-radius: 8px;">';
+            {% elif dog.photo %}
+            preview.innerHTML = '<img src="/static/{{ dog.photo }}" style="max-width: 200px; max-height: 200px; border: 2px solid #f9a825; border-radius: 8px;">';
+            {% endif %}
+        });
+        document.getElementById('id_custom_photo').addEventListener('change', function(e) {
+            var file = e.target.files[0];
+            var preview = document.getElementById('photo-preview');
+            if (file) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = '<img src="' + e.target.result + '" style="max-width: 200px; max-height: 200px; border: 2px solid #f9a825; border-radius: 8px;">';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                // If no file, revert to current photo
+                {% if dog.custom_photo %}
+                preview.innerHTML = '<img src="{{ dog.custom_photo.url }}" style="max-width: 200px; max-height: 200px; border: 2px solid #f9a825; border-radius: 8px;">';
+                {% elif dog.photo %}
+                preview.innerHTML = '<img src="/static/{{ dog.photo }}" style="max-width: 200px; max-height: 200px; border: 2px solid #f9a825; border-radius: 8px;">';
+                {% else %}
+                preview.innerHTML = '';
+                {% endif %}
+            }
+        });
+        document.getElementById('id_photo').addEventListener('change', function(e) {
+            var selected = e.target.value;
+            var preview = document.getElementById('photo-preview');
+            if (selected && !document.getElementById('id_custom_photo').files[0]) {
+                preview.innerHTML = '<img src="/static/' + selected + '" style="max-width: 200px; max-height: 200px; border: 2px solid #f9a825; border-radius: 8px;">';
+            }
+        });
+    </script>
+{% endblock %}

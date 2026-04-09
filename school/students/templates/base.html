@@ -1,0 +1,382 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FurEver Home Animal Shelter{% endblock %}</title>
+    <style>
+        /* Base layout */
+        body {
+            background: linear-gradient(135deg, #fff9e6 0%, #f9f0c1 50%, #fceab7 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #3f3e3d;
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Mist overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at top, rgba(255, 255, 255, 0.24) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, rgba(173, 216, 230, 0.16) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 28px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            box-sizing: border-box;
+            z-index: 1;
+            border-bottom: 3px solid #f6c27c;
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        .brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #5b3a1f;
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.7);
+        }
+
+        .brand-accent {
+            color: #1e88e5;
+        }
+
+        .site-nav a {
+            margin-left: 14px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #0d47a1;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(66, 165, 245, 0.5);
+            transition: all 0.25s ease;
+        }
+
+        .site-nav a:hover {
+            background: rgba(66, 165, 245, 0.25);
+            box-shadow: 0 4px 15px rgba(21, 101, 192, 0.15);
+            color: #0d47a1;
+        }
+
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 28px auto 46px;
+            padding: 34px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            border: 3px solid rgba(255, 180, 95, 0.5);
+            box-shadow: 0 20px 60px rgba(115, 86, 53, 0.18);
+            backdrop-filter: blur(15px);
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .container::after {
+            content: '';
+            position: absolute;
+            top: -18px;
+            right: -18px;
+            width: 44px;
+            height: 44px;
+            background: rgba(66, 165, 245, 0.25);
+            border-radius: 50%;
+        }
+
+        h2 {
+            color: #0d47a1;
+            text-align: center;
+            font-size: 2.6em;
+            margin-bottom: 24px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+
+        h2::before {
+            content: '🌊';
+            position: absolute;
+            left: -42px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.35em;
+        }
+
+        h2::after {
+            content: '💧';
+            position: absolute;
+            right: -42px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.35em;
+        }
+
+        .card {
+            background: rgba(224, 247, 250, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(79, 195, 247, 0.45);
+            box-shadow: 0 10px 28px rgba(79, 195, 247, 0.18);
+            margin-bottom: 30px;
+        }
+
+        label {
+            color: #0277bd;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+            text-align: left;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 18px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(41, 182, 246, 0.5);
+            border-radius: 12px;
+            color: #1565c0;
+            font-size: 16px;
+            box-shadow: inset 0 0 10px rgba(41, 182, 246, 0.1);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #0277bd;
+            box-shadow: 0 0 15px rgba(41, 182, 246, 0.4), inset 0 0 10px rgba(41, 182, 246, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(45deg, #0288d1, #29b6f6);
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 5px 20px rgba(2, 136, 209, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #29b6f6, #4fc3f7);
+            box-shadow: 0 8px 25px rgba(2, 136, 209, 0.6);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #1976d2;
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 25px;
+            background: rgba(66, 165, 245, 0.12);
+            font-weight: 600;
+            border: 1px solid rgba(66, 165, 245, 0.65);
+        }
+
+        .back-link:hover {
+            background: rgba(66, 165, 245, 0.3);
+            color: white;
+            box-shadow: 0 3px 10px rgba(21, 101, 192, 0.3);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            background: rgba(255, 248, 235, 0.95);
+            border-radius: 24px;
+            padding: 30px;
+            border: 2px solid rgba(255, 190, 120, 0.55);
+            box-shadow: inset 0 0 20px rgba(255, 196, 127, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(176, 224, 230, 0.45);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(21, 101, 192, 0.12);
+            backdrop-filter: blur(5px);
+        }
+
+        th, td {
+            padding: 18px 22px;
+            text-align: left;
+            border-bottom: 1px solid rgba(66, 165, 245, 0.3);
+        }
+
+        th {
+            background: linear-gradient(45deg, #1976d2, #42a5f5);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9em;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(144, 202, 249, 0.1);
+        }
+
+        tr:hover {
+            background: rgba(66, 165, 245, 0.2);
+            box-shadow: 0 5px 15px rgba(21, 101, 192, 0.2);
+        }
+
+        td {
+            color: #1565c0;
+            font-weight: 500;
+        }
+
+        .action-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .action-links a {
+            color: #1976d2;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: rgba(66, 165, 245, 0.1);
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border: 1px solid rgba(66, 165, 245, 0.5);
+        }
+
+        .action-links a:hover {
+            background: rgba(66, 165, 245, 0.3);
+            color: white;
+            box-shadow: 0 3px 10px rgba(21, 101, 192, 0.3);
+        }
+
+        hr {
+            border: none;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #42a5f5, #90caf9, #42a5f5, transparent);
+            margin: 40px 0;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        hr::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, transparent, rgba(66, 165, 245, 0.3), transparent);
+            border-radius: 4px;
+        }
+
+        .small-text {
+            font-size: 0.95rem;
+            text-align: center;
+            color: rgba(21, 101, 192, 0.85);
+        }
+
+        .small-text a {
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px auto;
+            }
+
+            h2 {
+                font-size: 2.1em;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            .action-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .site-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .site-nav a {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="brand">FurEver Home <span class="brand-accent">Animal Shelter</span></div>
+        <nav class="site-nav">
+            <a href="{% url 'public_dog_list' %}">Home</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'admin_dog_list' %}">Admin</a>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Login — Cookierun Kingdom Academy{% endblock %}
+
+{% block content %}
+    <h2>Login</h2>
+    <div class="card">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="button-group">
+                <button type="submit">Login</button>
+            </div>
+        </form>
+        <p class="small-text">
+            No account? <a href="{% url 'register' %}">Register</a>
+        </p>
+    </div>
+{% endblock %}
